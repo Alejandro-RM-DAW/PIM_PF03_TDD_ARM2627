@@ -7,6 +7,46 @@ public class MyDate {
     public static final String ERR_INVALID_DAY = "Day value not valid";
     public static final String ERR_INVALID_DATE = "Invalid date";
 
+    private int day;
+    private int year;
+    private Months month;
+
+    public MyDate(int day, Months month, int year) {
+        this.day = day;
+        this.month = month;
+        this.year = year;
+    }
+
+    public MyDate() {
+        this.day = 1;
+        this.month = Months.JANUARY;
+        this.year = 1900;
+    }
+
+    public int getDay() {
+        return day;
+    }
+
+    public void setDay(int day) {
+        this.day = day;
+    }
+
+    public Months getMonth() {
+        return month;
+    }
+
+    public void setMonth(Months month) {
+        this.month = month;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public void setYear(int year) {
+        this.year = year;
+    }
+
     public enum Months {
         JANUARY(1),
         FEBRUARY(2),

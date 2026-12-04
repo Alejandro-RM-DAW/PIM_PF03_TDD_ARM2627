@@ -1,6 +1,5 @@
 package com.pim.jrgs2526;
 
-import com.pim.jrgs2526.MyDate;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
