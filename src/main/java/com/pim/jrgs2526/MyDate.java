@@ -18,9 +18,26 @@ public class MyDate {
         if (month == null) {
             throw new IllegalArgumentException(ERR_INVALID_MONTH);
         }
+        if (day > daysInMonth(month, year)) {
+            throw new IllegalArgumentException(ERR_INVALID_DATE);
+        }
         this.day = day;
         this.month = month;
         this.year = year;
+    }
+
+    private int daysInMonth(Months month, int year) {
+        if (month == Months.FEBRUARY) {
+            if (isLeapYear(year)) {
+                return 29;
+            }
+            return 28;
+        }
+        if (month == Months.APRIL || month == Months.JUNE
+                || month == Months.SEPTEMBER || month == Months.NOVEMBER) {
+            return 30;
+        }
+        return 31;
     }
 
     public MyDate() {
@@ -34,7 +51,10 @@ public class MyDate {
     }
 
     public void setDay(int day) {
-        this.day = day;
+        if (day > daysInMonth(month, year)) {
+            throw new IllegalArgumentException(ERR_INVALID_DATE);
+        }
+            this.day = day;
     }
 
     public Months getMonth() {
@@ -42,6 +62,7 @@ public class MyDate {
     }
 
     public void setMonth(Months month) {
+
         this.month = month;
     }
 
@@ -52,6 +73,12 @@ public class MyDate {
     public void setYear(int year) {
         this.year = year;
     }
+
+
+    private boolean isLeapYear(int year) {
+        return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+    }
+
 
     public enum Months {
         JANUARY(1),
